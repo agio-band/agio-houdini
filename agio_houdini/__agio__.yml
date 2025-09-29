@@ -1,0 +1,23 @@
+name: agio_houdini
+version: 0.0.1
+label: agio Houdini
+description: |
+  Houdini package for agio platform
+icon: 'houdini/houdini.png'
+tags:
+  - houdini
+
+urls:
+  source_url: "https://github.com/agio-band/agio-houdini.git"
+  home_page: ""
+  documentation: ""
+  bug_tracker: "https://github.com/agio-band/agio-houdini/issues"
+
+required_packages: []
+
+plugins:
+  # services
+  - label: Houdini Application
+    implementations:
+      - module: plugins/houdini_applications.py
+        label: Houdini
