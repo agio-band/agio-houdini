@@ -1,8 +1,8 @@
 from agio_launcher.application import application
-from agio_launcher.plugins import base_application
+from agio_launcher.plugins import base_application_plugin
 
 
-class HoudiniApplicationPlugin(base_application.ApplicationPlugin):
+class HoudiniApplicationPlugin(base_application_plugin.ApplicationPlugin):
     """Main Houdini application plugin"""
     name = 'houdini_app'
     app_name = 'houdini'
