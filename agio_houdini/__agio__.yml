@@ -21,3 +21,7 @@ plugins:
     implementations:
       - module: plugins/houdini_applications.py
         label: Houdini
+
+
+callbacks:
+  - callbacks/on_app_startup.py
