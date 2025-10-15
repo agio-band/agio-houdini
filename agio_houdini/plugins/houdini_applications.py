@@ -30,3 +30,4 @@ class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     app_mode = 'python'
     icon = 'houdini/hython.png'
     bin_path = 'bin/hython'
+    app_mode_label = 'Hython Shell'
