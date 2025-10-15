@@ -1,1 +1,1 @@
-print('STARTUP SCRIPT!!!!!')
+# houdini startup script for agio
