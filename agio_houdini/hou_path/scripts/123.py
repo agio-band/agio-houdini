@@ -1,1 +1,4 @@
-# houdini startup script for agio
+from agio.core.events import emit
+
+
+emit('launcher.appevent.new_file')
