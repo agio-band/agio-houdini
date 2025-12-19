@@ -19,8 +19,14 @@ plugins:
   # services
   - label: Houdini Application
     implementations:
-      - module: plugins/houdini_applications.py
+      - module: plugins/apps/houdini_applications.py
         label: Houdini
+
+  - label: Context App Main
+    implementations:
+      - module: plugins/application_api/main_api.py
+        label: Houdini
+        app_groups: houdini
 
 
 callbacks:
