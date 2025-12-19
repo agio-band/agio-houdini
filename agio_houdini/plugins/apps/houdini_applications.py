@@ -1,7 +1,6 @@
 import os
 
-from agio_launcher.application import application
-from agio_launcher.plugins import base_application_plugin
+from agio_apps.base_classes import base_application as application, base_application_plugin
 
 
 class HoudiniApplicationPlugin(base_application_plugin.ApplicationPlugin):

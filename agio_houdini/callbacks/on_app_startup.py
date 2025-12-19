@@ -1,10 +1,10 @@
 from pathlib import Path
 
 from agio.core.events import subscribe, AEvent
-from agio_launcher.application.application import AApplication
+from agio_apps.base_classes.base_application import AApplication
 
 
-@subscribe('agio_launcher.application.before_start')
+@subscribe('agio_apps.application.before_start')
 def on_before_houdini_started(event: AEvent):
     hou_path = Path(__file__).joinpath('../../hou_path').resolve()
     if hou_path.exists():
