@@ -29,5 +29,13 @@ plugins:
         app_groups: houdini
 
 
+chips:
+  - name: Houdini Publish Chips
+    implementations:
+      - module:
+          - chips/**/*.py
+        app_groups:
+          - houdini
+
 callbacks:
   - callbacks/on_app_startup.py

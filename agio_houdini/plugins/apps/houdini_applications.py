@@ -1,32 +1,36 @@
 import os
 
-from agio_apps.base_classes import base_application as application, base_application_plugin
+from agio.core.plugins import base_app_launcher_plugin as bp
+from agio.tools.launching import LaunchContext
 
 
-class HoudiniApplicationPlugin(base_application_plugin.ApplicationPlugin):
-    """Main Houdini application plugin"""
+class HoudiniApplicationPlugin(bp.DccApplicationPlugin):
+    """Main Houdini application plugin with default mode"""
     name = 'houdini_app'
+    # application attrs
     app_name = 'houdini'
-    app_group = 'houdini'
+    app_groups = {'houdini'}
     app_mode = 'default'
-    icon = 'houdini/houdini.png'
-    bin_path = 'bin/houdinifx'
+    app_icon = 'houdini/houdini.png'
+    app_executable_file = 'bin/houdinifx'
 
-    def on_before_startup(self, app: application.AApplication):
+    def on_before_startup(self, context: LaunchContext):
         # fix HOUDINI_PATH
-        hou_path = app.ctx.envs.get('HOUDINI_PATH')
+        hou_path = context.envs.get('HOUDINI_PATH')
         if hou_path:
             hou_path_list = hou_path.split(os.pathsep)
             if '&' in hou_path_list:
                 hou_path_list.remove('&')
             hou_path_list.append('&')
-            app.ctx.append_envs(HOUDINI_PATH=os.pathsep.join(hou_path_list))
+            context.append_envs(HOUDINI_PATH=os.pathsep.join(hou_path_list))
 
 
 class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     """Shell mode plugin"""
     name = 'houdini_pyhon_app'
+
     app_mode = 'python'
-    icon = 'houdini/hython.png'
-    bin_path = 'bin/hython'
-    app_mode_label = 'Hython Shell'
+    app_icon = 'houdini/hython.png'
+    app_groups = {'houdini', 'shell'}
+    app_executable_file = 'bin/hython'
+
