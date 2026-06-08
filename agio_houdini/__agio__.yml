@@ -17,7 +17,7 @@ required_packages: []
 
 plugins:
   # services
-  - label: Houdini Application
+  - label: Houdini
     implementations:
       - module: plugins/apps/houdini_applications.py
         label: Houdini
