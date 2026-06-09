@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from agio.core.plugins import base_app_launcher_plugin as bp
 from agio.tools.launching import LaunchContext
@@ -40,3 +41,13 @@ class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugi
     name = 'houdini_pyhon_install_app'
     app_mode = 'venv'
     app_executable_file = 'python/bin/python'
+
+    def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
+        py_exec = (
+            next(Path(install_dir).rglob('python*/bin/python*'), None)  # linux
+            or
+            next(Path(install_dir).rglob('python*/python*'), None) # windows
+        )
+        if not py_exec:
+            raise FileNotFoundError('Houdini python executable not found')
+        return py_exec.as_posix()
