@@ -34,3 +34,9 @@ class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     app_groups = {'houdini', 'shell'}
     app_executable_file = 'bin/hython'
 
+
+class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugin):
+    """Special app for installing virtualenv"""
+    name = 'houdini_pyhon_install_app'
+    app_mode = 'venv'
+    app_executable_file = 'python/bin/python'
