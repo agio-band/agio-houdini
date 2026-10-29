@@ -38,4 +38,7 @@ chips:
           - houdini
 
 callbacks:
-  - callbacks/on_app_startup.py
+  - modules:
+      - callbacks/on_app_startup.py
+    app_groups:
+      - houdini

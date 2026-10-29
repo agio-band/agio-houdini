@@ -31,8 +31,8 @@ class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     name = 'houdini_pyhon_app'
 
     app_mode = 'python'
-    app_icon = 'houdini/hython.png'
-    app_groups = {'houdini', 'shell'}
+    app_icon = 'core/icons/python.png'
+    app_groups = {'houdini', 'python', 'shell'}
     app_executable_file = 'bin/hython'
 
 
@@ -41,6 +41,8 @@ class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugi
     name = 'houdini_pyhon_install_app'
     app_mode = 'venv'
     app_executable_file = 'python/bin/python'
+    app_icon = 'core/icons/python.png'
+    hidden = True
 
     def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
         py_exec = (
