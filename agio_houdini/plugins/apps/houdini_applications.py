@@ -34,6 +34,7 @@ class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     app_icon = 'core/icons/python.png'
     app_groups = {'houdini', 'python', 'shell'}
     app_executable_file = 'bin/hython'
+    console_required = True
 
 
 class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugin):
