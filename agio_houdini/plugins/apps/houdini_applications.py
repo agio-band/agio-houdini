@@ -1,8 +1,11 @@
+import logging
 import os
 from pathlib import Path
 
 from agio.core.plugins import base_app_launcher_plugin as bp
 from agio.tools.launching import LaunchContext
+
+logger = logging.getLogger(__name__)
 
 
 class HoudiniApplicationPlugin(bp.DccApplicationPlugin):
@@ -12,7 +15,7 @@ class HoudiniApplicationPlugin(bp.DccApplicationPlugin):
     app_name = 'houdini'
     app_groups = {'houdini'}
     app_mode = 'default'
-    app_icon = 'houdini/houdini.png'
+    app_icon = 'houdini/icons/houdini.png'
     app_executable_file = 'bin/houdinifx'
 
     def on_before_startup(self, context: LaunchContext):
@@ -24,6 +27,23 @@ class HoudiniApplicationPlugin(bp.DccApplicationPlugin):
                 hou_path_list.remove('&')
             hou_path_list.append('&')
             context.append_envs(HOUDINI_PATH=os.pathsep.join(hou_path_list))
+
+    def _get_builtin_python_executable(self, install_dir: str|Path, **kwargs) -> str:
+        py_exec = (
+            next(Path(install_dir).rglob('python*/bin/python*'), None)  # linux
+            or
+            next(Path(install_dir).rglob('python*/python*'), None) # windows
+        )
+        if not py_exec:
+            raise FileNotFoundError('Houdini built in python executable not found')
+        return str(self._add_executable_extension(py_exec))
+
+    def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
+        if kwargs.pop('_for_venv', False):
+            venv_executable =  self._get_builtin_python_executable(install_dir, version=version, **kwargs)
+            logger.debug(f'venv executable: {venv_executable}')
+            return venv_executable
+        return None
 
 
 class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
@@ -46,11 +66,4 @@ class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugi
     hidden = True
 
     def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
-        py_exec = (
-            next(Path(install_dir).rglob('python*/bin/python*'), None)  # linux
-            or
-            next(Path(install_dir).rglob('python*/python*'), None) # windows
-        )
-        if not py_exec:
-            raise FileNotFoundError('Houdini python executable not found')
-        return py_exec.as_posix()
+        return self._get_builtin_python_executable(install_dir, version=version, **kwargs)
