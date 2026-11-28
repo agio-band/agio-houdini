@@ -2,11 +2,11 @@ from functools import partial
 
 from agio.core.events import emit
 from agio_houdini.lib import hip_lifespan_events
-import hdefereval
 import hou
 
 
 if hou.isUIAvailable():
+    import hdefereval
     # on houdini started
     hou.hipFile.addEventCallback(hip_lifespan_events.scene_event_callback)
     # initial file events
