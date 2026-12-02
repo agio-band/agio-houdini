@@ -13,7 +13,9 @@ urls:
   documentation: ""
   bug_tracker: "https://github.com/agio-band/agio-houdini/issues"
 
-required_packages: []
+required_packages: [
+  "agio-publish>=0.0.1"
+]
 
 plugins:
   # services

@@ -41,12 +41,12 @@ class HoudiniApplicationPlugin(bp.DccApplicationPlugin):
     def get_executable_path(self, install_dir: str|Path, version: str, **kwargs) -> str:
         if kwargs.pop('_for_venv', False):
             venv_executable =  self._get_builtin_python_executable(install_dir, version=version, **kwargs)
-            logger.debug(f'venv executable: {venv_executable}')
+            logger.debug(f'Houdini venv executable: {venv_executable}')
             return venv_executable
         return None
 
 
-class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
+class HoudiniApplicationPythonModePlugin(HoudiniApplicationPlugin):
     """Shell mode plugin"""
     name = 'houdini_pyhon_app'
 
@@ -57,7 +57,7 @@ class HoudiniApplicationPyhonModePlugin(HoudiniApplicationPlugin):
     console_required = True
 
 
-class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPyhonModePlugin):
+class HoudiniApplicationPythonInstallModePlugin(HoudiniApplicationPythonModePlugin):
     """Special app for installing virtualenv"""
     name = 'houdini_pyhon_install_app'
     app_mode = 'venv'
